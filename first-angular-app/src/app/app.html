@@ -5,11 +5,20 @@
     @for(user of users; track user.id){
       <li>
         <app-user
+          [selected]="user.id == selectedUserId"
           [user]="user"
           (select)="onSelectUser($event)"
         />
       </li>
     }
   </ul>
+
+  @if(selectedUser){
+    <app-tasks [userName]="selectedUser.name" [userId]="selectedUser.id"/>
+  }
+  @else{
+    <h2>Select a user</h2>
+  }
+
 </main>
 <router-outlet />

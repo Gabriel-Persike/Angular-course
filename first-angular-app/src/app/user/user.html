@@ -1,9 +1,6 @@
-<div>
-  <button (click)="onClickuser();">
-    <img 
-        [src]="imagePath" 
-        [alt]="" 
-    />
+<app-card>
+  <button (click)="onClickuser();" [class.active]="selected">
+    <img [src]="imagePath" [alt]="" />
     <span>{{ user.name }}</span>
   </button>
-</div>
+</app-card>
